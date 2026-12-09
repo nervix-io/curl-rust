@@ -476,6 +476,9 @@ fn main() {
                 // poll() on various versions of macOS are janky, so only use it
                 // on non-macOS unix-likes. This matches the official default
                 // build configuration as well.
+                // libcurl 8.11 and newer check HAVE_POLL. Keep the older name
+                // for builds using earlier libcurl versions.
+                .define("HAVE_POLL", None)
                 .define("HAVE_POLL_FINE", None);
         }
 
